@@ -92,7 +92,20 @@ This will typically look like: `<link data-trunk rel="{type}" href="{path}" ..ot
 
 ✅ `rel="copy-file"`: Trunk will copy the file specified in the `href` attribute to the `dist` dir. This content is copied exactly, no hashing is performed.
 
-- `data-target-path`: (optional) Path where the output is placed inside the dist dir. If not present, the directory is placed in the dist root. The path must be a relative path without `..`.
+- `data-target-path`: (optional) Output directory relative to `dist`, without `..`.
+  If omitted, Trunk copies the file to the root of `dist`. The filename does not change.
+
+For example, to publish a local JSON file at `dist/foo/bar.json`, add this
+to the source HTML:
+
+```html
+<link data-trunk rel="copy-file" href="local-assets/bar.json" data-target-path="foo">
+```
+
+Here `local-assets/bar.json` is relative to the source HTML. It can be a
+local-only file as long as it exists at build time. Trunk puts it into the
+distribution for you; you do not need a build hook that writes to the staging
+directory.
 
 ### copy-dir
 
