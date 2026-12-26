@@ -5,4 +5,4 @@ library.
 
 Once you've installed Trunk, simply execute `trunk serve --open` from this example's directory, and you should see the web application rendered in your browser.
 
-![Rendered cdylib example](example-vanilla.png)
+The page should display `Hello, world from cdylib Rust!`, the text appended by [the Rust library](src/lib.rs).
